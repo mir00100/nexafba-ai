@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexaFBA AI — Amazon Business Agent</title>
+<meta name="theme-color" content="#101827">
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#eef4ff;--muted:#9eb0ca;--accent:#65d6ad;--blue:#77a9ff;--warn:#ffcc70;--border:#2a3a53}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#65d6ad,#77a9ff);display:grid;place-items:center;color:#071321;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.lang,button,input,select{font:inherit}.lang{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:12px}
+.hero{background:linear-gradient(120deg,#1c3650,#173347 60%,#24324c);border:1px solid #33506a;border-radius:20px;padding:22px;margin-bottom:16px}.hero h2{margin:0 0 8px;font-size:24px}.hero p{margin:0;color:#c5d6e9;line-height:1.5}.status{display:inline-flex;align-items:center;gap:7px;margin-top:15px;background:#102b2b;padding:7px 10px;border-radius:20px;color:#8ce5c3;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.metric,.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}.metric small{color:var(--muted);display:block;margin-bottom:8px}.metric strong{font-size:22px}.metric span{color:var(--accent);font-size:12px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-title h3{margin:0;font-size:17px}.section-title small{color:var(--muted)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.product{display:flex;gap:12px}.emoji{width:50px;height:50px;flex-shrink:0;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:25px}.product h4{margin:0 0 5px;font-size:15px}.product p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.tag{display:inline-block;margin-top:9px;padding:5px 8px;border-radius:8px;background:#153b32;color:#8ce5c3;font-size:11px}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:#082019;font-weight:700;cursor:pointer}button.secondary{background:#26364d;color:var(--text);border:1px solid var(--border)}button.warning{background:#49381f;color:#ffdc9b}.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}.task:last-child{border-bottom:0}.task div p{margin:4px 0 0;color:var(--muted);font-size:12px}.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{width:100%;background:#0d1726;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:10px}.result{margin-top:12px;background:#102b2b;border:1px solid #28534a;padding:14px;border-radius:12px}.result strong{font-size:22px;color:var(--accent)}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.grid .metric:last-child{grid-column:span 2}.cards{grid-template-columns:1fr}.hero h2{font-size:21px}.wrap{padding-top:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">N</div><div><h1>NexaFBA AI</h1><p id="subtitle">Your Amazon business agent</p></div></div>
+ <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="fa">دری</option></select>
+</header>
+<section class="hero">
+ <h2 id="welcome">Your AI FBA command center</h2>
+ <p id="intro">Research products, estimate margins, organize tasks and keep sensitive actions under your approval.</p>
+ <div class="status"><span class="dot"></span><span id="status">Prototype mode · no Amazon account connected</span></div>
+</section>
+<div class="grid">
+ <div class="metric"><small id="m1">Products analyzed</small><strong id="count">12</strong><br><span id="m1sub">Sample dashboard data</span></div>
+ <div class="metric"><small id="m2">Approval queue</small><strong id="queue">2</strong><br><span id="m2sub">Your decision required</span></div>
+ <div class="metric"><small id="m3">Estimated margin</small><strong>24.8%</strong><br><span id="m3sub">Example only</span></div>
+</div>
+<div class="section-title"><h3 id="productsTitle">Product research</h3><small id="sample">Demo examples</small></div>
+<div class="cards">
+ <article class="card"><div class="product"><div class="emoji">🧴</div><div><h4 id="p1">Reusable travel bottles</h4><p id="p1desc">Illustrative product · competition and demand need live research</p><span class="tag" id="p1tag">Needs verification</span></div></div><div class="actions"><button class="secondary" onclick="showNote('Product research is a demo. Live market data/API is not connected yet.') " id="details">View analysis</button><button onclick="approve('Product research') " id="save">Add to shortlist</button></div></article>
+ <article class="card"><div class="product"><div class="emoji">🐾</div><div><h4 id="p2">Pet travel accessory</h4><p id="p2desc">Illustrative product · check fees, safety rules and demand</p><span class="tag" id="p2tag">Needs verification</span></div></div><div class="actions"><button class="secondary" onclick="showNote('Product research is a demo. Live market data/API is not connected yet.') " id="details2">View analysis</button><button onclick="approve('Pet accessory') " id="save2">Add to shortlist</button></div></article>
+</div>
+<div class="section-title"><h3 id="tasksTitle">Automation & approvals</h3><small id="approval">Manual approval required</small></div>
+<section class="card">
+ <div class="task"><div><b id="t1">Supplier outreach draft</b><p id="t1d">Agent can prepare a message; sending requires your approval.</p></div><button class="warning" onclick="approve('Supplier message')" id="review">Review</button></div>
+ <div class="task"><div><b id="t2">Create product listing</b><p id="t2d">Draft title, bullets and description before publishing.</p></div><button class="warning" onclick="approve('Product listing')" id="review2">Review</button></div>
+ <div class="task"><div><b id="t3">Purchase inventory</b><p id="t3d">Never purchase goods automatically in this prototype.</p></div><button class="secondary" onclick="showNote('Purchase and shipment actions need your explicit approval and a connected seller/supplier workflow.')" id="blocked">Approval gate</button></div>
+</section>
+<div class="section-title"><h3 id="calcTitle">FBA profit estimator</h3><small id="calcSub">Enter your own estimates</small></div>
+<section class="card">
+ <div class="calc">
+  <div class="field"><label id="l1">Selling price (€)</label><input id="price" type="number" value="25" min="0" step=".01"></div>
+  <div class="field"><label id="l2">Product cost (€)</label><input id="cost" type="number" value="7" min="0" step=".01"></div>
+  <div class="field"><label id="l3">Amazon + FBA fees (€)</label><input id="fees" type="number" value="8" min="0" step=".01"></div>
+  <div class="field"><label id="l4">Shipping + other (€)</label><input id="ship" type="number" value="3" min="0" step=".01"></div>
+ </div>
+ <div class="result"><small id="profitLabel">Estimated profit per unit</small><br><strong id="profit">€7.00 · 28.0%</strong></div>
+</section>
+<p class="footer" id="foot">Prototype only: no live Amazon data, supplier connection or automatic account actions yet. Never share Amazon passwords or secret API keys in this dashboard.</p>
+</div>
+<script>
+const copy={
+en:{subtitle:"Your Amazon business agent",welcome:"Your AI FBA command center",intro:"Research products, estimate margins, organize tasks and keep sensitive actions under your approval.",status:"Prototype mode · no Amazon account connected",m1:"Products analyzed",m1sub:"Sample dashboard data",m2:"Approval queue",m2sub:"Your decision required",m3:"Estimated margin",m3sub:"Example only",productsTitle:"Product research",sample:"Demo examples",p1:"Reusable travel bottles",p1desc:"Illustrative product · competition and demand need live research",p1tag:"Needs verification",p2:"Pet travel accessory",p2desc:"Illustrative product · check fees, safety rules and demand",p2tag:"Needs verification",details:"View analysis",save:"Add to shortlist",details2:"View analysis",save2:"Add to shortlist",tasksTitle:"Automation & approvals",approval:"Manual approval required",t1:"Supplier outreach draft",t1d:"Agent can prepare a message; sending requires your approval.",t2:"Create product listing",t2d:"Draft title, bullets and description before publishing.",t3:"Purchase inventory",t3d:"Never purchase goods automatically in this prototype.",review:"Review",review2:"Review",blocked:"Approval gate",calcTitle:"FBA profit estimator",calcSub:"Enter your own estimates",l1:"Selling price (€)",l2:"Product cost (€)",l3:"Amazon + FBA fees (€)",l4:"Shipping + other (€)",profitLabel:"Estimated profit per unit",foot:"Prototype only: no live Amazon data, supplier connection or automatic account actions yet. Never share Amazon passwords or secret API keys in this dashboard."},
+fa:{subtitle:"ایجنت تجارت آمازون تو",welcome:"مرکز مدیریت هوشمند FBA",intro:"تحقیق محصول، تخمین سود و مدیریت وظایف؛ اقدامات حساس فقط با تأیید تو انجام می‌شود.",status:"نسخه آزمایشی · حساب آمازون وصل نیست",m1:"محصولات بررسی‌شده",m1sub:"داده‌های نمونه",m2:"کارهای منتظر تأیید",m2sub:"تصمیم تو لازم است",m3:"حاشیه سود تخمینی",m3sub:"صرفاً مثال",productsTitle:"تحقیق محصولات",sample:"نمونه آزمایشی",p1:"بوتل‌های سفری قابل استفاده مجدد",p1desc:"محصول نمونه · تقاضا و رقابت باید با داده زنده بررسی شود",p1tag:"نیازمند بررسی",p2:"لوازم سفر حیوانات خانگی",p2desc:"محصول نمونه · کارمزد، مقررات و تقاضا بررسی شود",p2tag:"نیازمند بررسی",details:"دیدن تحلیل",save:"افزودن به فهرست",details2:"دیدن تحلیل",save2:"افزودن به فهرست",tasksTitle:"اتوماسیون و تأییدها",approval:"تأیید دستی لازم است",t1:"پیش‌نویس پیام به تأمین‌کننده",t1d:"ایجنت پیام را آماده می‌کند؛ ارسال با تأیید تو.",t2:"ساخت فهرست محصول",t2d:"عنوان و توضیحات پیش از نشر آماده می‌شود.",t3:"خرید موجودی کالا",t3d:"در این نسخه خرید خودکار انجام نمی‌شود.",review:"بررسی",review2:"بررسی",blocked:"نیاز به تأیید",calcTitle:"محاسبه‌گر سود FBA",calcSub:"تخمین‌های خود را وارد کن",l1:"قیمت فروش (€)",l2:"هزینه کالا (€)",l3:"کارمزد آمازون و FBA (€)",l4:"حمل و سایر هزینه‌ها (€)",profitLabel:"سود تخمینی هر واحد",foot:"نسخه آزمایشی: هنوز داده زنده آمازون، اتصال تأمین‌کننده یا اقدام خودکار حساب فعال نیست. رمز آمازون یا کلیدهای محرمانه را در داشبورد وارد نکن."}
+};
+function setLang(){let l=document.getElementById('lang').value;document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';Object.entries(copy[l]).forEach(([k,v])=>{let e=document.getElementById(k);if(e)e.textContent=v;});calc();}
+document.getElementById('lang').addEventListener('change',setLang);
+['price','cost','fees','ship'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+function calc(){let p=+price.value,c=+cost.value,f=+fees.value,s=+ship.value;let profit=p-c-f-s;let margin=p?profit/p*100:0;document.getElementById('profit').textContent=(document.documentElement.lang==='fa'?'€':'€')+profit.toFixed(2)+' · '+margin.toFixed(1)+'%';}
+function showNote(msg){alert(msg)}
+function approve(task){alert('Demo action: "'+task+'" added to your review flow. No real Amazon action was taken.')}
+setLang();
+</script>
+</body>
+</html>
