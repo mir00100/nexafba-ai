@@ -32,7 +32,29 @@
 </div>
 <div class="section-title"><h3 id="productsTitle">Product research</h3><small id="sample">Demo examples</small></div>
 <div class="cards">
-<button class="secondary" onclick="analyzeProduct('p2')" id="details2">View analysis</button></div>
+ <article class="card">
+  <div class="product"><div class="emoji">🧴</div><div>
+   <h4 id="p1">Reusable travel bottles</h4>
+   <p id="p1desc">Illustrative product · competition and demand need live research</p>
+   <span class="tag" id="p1tag">Needs verification</span>
+  </div></div>
+  <div class="actions">
+   <button class="secondary" onclick="analyzeProduct('p1')" id="details">View analysis</button>
+   <button onclick="approve('Product research')" id="save">Add to shortlist</button>
+  </div>
+ </article>
+ <article class="card">
+  <div class="product"><div class="emoji">🐾</div><div>
+   <h4 id="p2">Pet travel accessory</h4>
+   <p id="p2desc">Illustrative product · check fees, safety rules and demand</p>
+   <span class="tag" id="p2tag">Needs verification</span>
+  </div></div>
+  <div class="actions">
+   <button class="secondary" onclick="analyzeProduct('p2')" id="details2">View analysis</button>
+   <button onclick="approve('Pet accessory')" id="save2">Add to shortlist</button>
+  </div>
+ </article>
+</div>
 <div class="section-title"><h3 id="tasksTitle">Automation & approvals</h3><small id="approval">Manual approval required</small></div>
 <section class="card">
  <div class="task"><div><b id="t1">Supplier outreach draft</b><p id="t1d">Agent can prepare a message; sending requires your approval.</p></div><button class="warning" onclick="approve('Supplier message')" id="review">Review</button></div>
